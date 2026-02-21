@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hyderabad Weather & AQI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen transition-all duration-500" id="bodyBg">
+
+  <div class="max-w-5xl mx-auto p-6">
+    <h1 class="text-5xl font-bold text-center text-indigo-800 mb-2">🌤️ Hyderabad Weather & AQI</h1>
+    <p class="text-center text-gray-600 mb-8">Real-time weather + Air Quality for any Indian city</p>
+
+    <!-- Search -->
+    <div class="flex justify-center mb-10">
+      <div class="flex w-full max-w-md">
+        <input id="cityInput" type="text" placeholder="Enter city name (e.g. Hyderabad)" 
+               class="flex-1 p-4 rounded-l-2xl border border-gray-300 focus:outline-none focus:border-indigo-500 text-lg"/>
+        <button id="searchBtn" 
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 rounded-r-2xl font-medium">
+          Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Weather Card -->
+    <div id="weatherInfo" class="hidden bg-white rounded-3xl shadow-xl p-8">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 id="cityName" class="text-4xl font-bold"></h2>
+          <p id="date" class="text-gray-500 text-lg"></p>
+        </div>
+        <img id="weatherIcon" src="" alt="weather" class="w-28 h-28"/>
+      </div>
+
+      <div class="flex items-center mt-6">
+        <span id="temp" class="text-7xl font-bold"></span>
+        <span class="text-4xl font-light text-gray-400 ml-2">°C</span>
+      </div>
+      <p id="description" class="text-2xl capitalize text-gray-600 mt-1"></p>
+
+      <div id="aqi" class="mt-8 text-2xl font-semibold"></div>
+    </div>
+
+    <!-- Alert -->
+    <div id="alert" class="mt-6 text-center text-xl font-bold hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
